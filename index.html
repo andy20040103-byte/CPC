@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B11 臨床病理討論 (CPC) 重點與考點總整理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202612230905" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="開啟選單">☰</button>
+        <div class="brand-icon">CPC</div>
+        <div>
+          <h1 class="brand-title">B11 臨床病理討論</h1>
+          <p class="brand-sub">共筆 × 課堂錄音 重點與會考整理</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="搜尋病史、診斷、基因、藥物、口訣、考題..." autocomplete="off" />
+        <button id="clearSearch" class="clear-btn hidden" aria-label="清除搜尋">✕</button>
+      </div>
+
+      <nav class="nav-actions">
+        <button id="navCasesBtn" class="nav-pill active">📚 病例討論</button>
+        <button id="navExamBtn" class="nav-pill exam-pill">
+          🎯 老師說會考專區
+          <span id="examTotalBadge" class="badge">0</span>
+        </button>
+        <button id="navQuizBtn" class="nav-pill quiz-pill">
+          📝 考點題庫
+          <span id="quizTotalBadge" class="badge">0</span>
+        </button>
+        <button id="navNotesBtn" class="nav-pill ai-notes-pill" title="查看與管理 AI 問答筆記">
+          💬 AI 筆記
+          <span id="notesTotalBadge" class="badge">0</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" title="切換深色/淺色模式" aria-label="切換主題">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="progress-row">
+          <span class="progress-label">複習進度</span>
+          <span id="progressText" class="progress-count">0 / 7 堂</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="caseList" class="case-list"></div>
+      <div class="sidebar-footer">
+        <p class="source-note">資料來源：B11 共筆 Vol.1–7 及課堂錄音檔（Vol.7 無錄音檔，已完整納入共筆重點）。</p>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="main-content">
+      <!-- Dynamic content rendered by app.js -->
+    </main>
+  </div>
+
+  <div id="sidebarBackdrop" class="backdrop hidden"></div>
+
+  <!-- Persistent AI Tutor Audio Player -->
+  <div id="audioPlayerBar" class="audio-bar hidden" role="region" aria-label="AI 家教語音播放器">
+    <div class="audio-bar-inner">
+      <div class="audio-meta">
+        <div class="tutor-avatar">👩‍🏫</div>
+        <div class="audio-titles">
+          <div id="audioTrackTitle" class="audio-title">尚未選擇語音段落</div>
+          <div id="audioTrackSub" class="audio-sub">點選任一堂課「從頭播到尾」或各概念旁的「聽講解」</div>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <div class="audio-btns">
+          <button id="audioPrevBtn" class="audio-btn" title="上一段">⏮</button>
+          <button id="audioPlayBtn" class="audio-btn play" title="播放 / 暫停">▶</button>
+          <button id="audioNextBtn" class="audio-btn" title="下一段">⏭</button>
+        </div>
+        <div class="audio-seek-row">
+          <span id="audioCurTime" class="audio-time">0:00</span>
+          <input id="audioSeek" type="range" min="0" max="100" value="0" step="0.1" />
+          <span id="audioDurTime" class="audio-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="audio-options">
+        <select id="audioVoiceModel" class="audio-select" title="選擇語音模型">
+          <option value="preset_mp3" selected>👩‍🏫 溫柔家教姊姊（精選錄音）</option>
+        </select>
+        <select id="audioSpeed" class="audio-select" title="語速微調">
+          <option value="0.85">🐢 0.85x 細嚼慢嚥</option>
+          <option value="1" selected>☕ 1.0x 溫柔常速</option>
+          <option value="1.15">⚡ 1.15x 專注衝刺</option>
+          <option value="1.3">🚀 1.3x 考前極速</option>
+        </select>
+        <button id="audioContBtn" class="audio-pill active" title="切換連續播放或單段重複">🔁 連續往下講</button>
+        <button id="audioCloseBtn" class="audio-btn" title="收起播放器">✕</button>
+      </div>
+    </div>
+    <audio id="tutorAudio" preload="auto"></audio>
+  </div>
+
+  <div id="slideLightbox" class="slide-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="slide-lightbox-dialog">
+      <div class="slide-lightbox-head">
+        <h3 id="lightboxTitle" class="slide-lightbox-title">病理切片放大檢視</h3>
+        <button id="lightboxCloseBtn" class="slide-lightbox-close" title="關閉 (Esc)">✕ 關閉</button>
+      </div>
+      <div class="slide-lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="病理切片放大圖" />
+      </div>
+      <p id="lightboxCaption" class="slide-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Floating AI Ask Button on Text Selection -->
+  <button id="aiSelectionBtn" class="ai-selection-btn hidden" type="button">
+    ✨ 問 AI 這個重點
+  </button>
+
+  <!-- AI Q&A & Notes Drawer -->
+  <div id="aiDrawerBackdrop" class="ai-drawer-backdrop hidden"></div>
+  <aside id="aiDrawer" class="ai-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+    <div class="ai-drawer-head">
+      <div class="ai-drawer-title-wrap">
+        <span class="ai-spark">✨</span>
+        <div>
+          <h3 id="aiDrawerTitle" class="ai-drawer-title">AI 臨床病理家教</h3>
+          <p class="ai-drawer-sub">選取網頁文字即可發問，對話自動留存為原地筆記</p>
+        </div>
+      </div>
+      <div class="ai-drawer-head-btns">
+        <button id="aiAllNotesBtn" class="btn ai-head-btn" type="button" title="查看全部筆記">📋 全部筆記</button>
+        <button id="aiSettingsBtn" class="btn ai-head-btn" type="button" title="設定 API Key">⚙️ 設定</button>
+        <button id="aiCloseBtn" class="icon-btn" type="button" title="關閉 (Esc)">✕</button>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="aiSettingsPanel" class="ai-settings-panel hidden">
+      <h4 style="margin:0 0 8px;">⚙️ AI API 設定（僅儲存在你的瀏覽器 localStorage）</h4>
+      <div class="ai-form-row">
+        <label for="aiProviderSelect">服務商</label>
+        <select id="aiProviderSelect" class="ai-input">
+          <option value="gemini">Google Gemini API（推薦）</option>
+          <option value="openai">OpenAI / 相容 API（OpenRouter / Ollama）</option>
+        </select>
+      </div>
+      <div class="ai-form-row">
+        <label for="aiApiKeyInput">API Key</label>
+        <input id="aiApiKeyInput" type="password" class="ai-input" placeholder="貼上你的 Gemini 或 OpenAI API Key..." autocomplete="off" />
+        <small style="font-size:11.5px;color:var(--text-light);">
+          沒有 Gemini Key？可至 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="ext-link">Google AI Studio</a> 免費申請並貼上。
+        </small>
+      </div>
+      <div class="ai-form-row">
+        <label for="aiModelInput">模型名稱（可自訂高階模型）</label>
+        <input id="aiModelInput" type="text" class="ai-input" value="gemini-2.5-flash" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+          <button type="button" class="subtab-btn ai-chip" data-model-preset="gemini-2.5-flash" data-provider-preset="gemini">⚡ gemini-2.5-flash (快速)</button>
+          <button type="button" class="subtab-btn ai-chip" data-model-preset="gemini-2.5-pro" data-provider-preset="gemini">🧠 gemini-2.5-pro (高階)</button>
+          <button type="button" class="subtab-btn ai-chip" data-model-preset="gpt-4o" data-provider-preset="openai">🧠 gpt-4o (高階)</button>
+        </div>
+      </div>
+      <div id="aiEndpointRow" class="ai-form-row hidden">
+        <label for="aiEndpointInput">API Endpoint URL</label>
+        <input id="aiEndpointInput" type="text" class="ai-input" value="https://api.openai.com/v1/chat/completions" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+        <button id="aiSettingsCancelBtn" class="btn" type="button">取消</button>
+        <button id="aiSettingsSaveBtn" class="btn btn-primary" type="button">💾 儲存設定</button>
+      </div>
+    </div>
+
+    <!-- All Notes List Panel -->
+    <div id="aiNotesListPanel" class="ai-notes-list-panel hidden"></div>
+
+    <!-- Active Q&A Thread Panel -->
+    <div id="aiThreadPanel" class="ai-thread-panel">
+      <div id="aiQuoteBox" class="ai-quote-box hidden">
+        <div class="ai-quote-meta">
+          <span id="aiQuoteLoc" class="tag primary"></span>
+          <button id="aiDeleteNoteBtn" class="ai-del-note-btn hidden" type="button" title="刪除此筆問答筆記">🗑️ 刪除筆記</button>
+        </div>
+        <blockquote id="aiQuoteText" class="ai-quote-text"></blockquote>
+      </div>
+
+      <div id="aiQuickChips" class="ai-quick-chips hidden">
+        <button type="button" class="subtab-btn ai-chip" data-ai-prompt="請用簡單好懂的白話文解釋這段的機轉與重點，並附上簡寫的英文與中文全名。">💡 白話文解釋</button>
+        <button type="button" class="subtab-btn ai-chip" data-ai-prompt="這段內容在國考或臨床病理討論（CPC）中最常怎麼出題？有哪些陷阱？">🎯 這段怎麼考？</button>
+        <button type="button" class="subtab-btn ai-chip" data-ai-prompt="請幫我整理這段相關的鑑別診斷與記憶口訣。">🧠 鑑別與口訣</button>
+      </div>
+
+      <div id="aiMessages" class="ai-messages"></div>
+
+      <form id="aiForm" class="ai-form">
+        <textarea id="aiInput" class="ai-textarea" rows="2" placeholder="針對選取內容輸入你的問題...（Enter 送出，Shift+Enter 換行）"></textarea>
+        <button id="aiSendBtn" class="btn btn-primary ai-send-btn" type="submit">送出</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="data.js?v=202612222216"></script>
+  <script src="quiz_data.js?v=202612230855"></script>
+  <script src="notes_data.js?v=202612231009"></script>
+  <script src="audio_manifest.js?v=202612231032"></script>
+  <script src="app.js?v=202612230905"></script>
+  <script src="ai_tutor.js?v=202612231009"></script>
+</body>
+</html>
