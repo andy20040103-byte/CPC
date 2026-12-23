@@ -757,6 +757,12 @@ window.CPC_AUDIO_MANIFEST = {
       "file": "audio_vol7/vol7_kp_pathology.mp3"
     },
     {
+      "segId": "kp_audio",
+      "label": "🎙️ 課堂口頭強調與經驗",
+      "category": "kp_audio",
+      "file": "audio_vol7/vol7_kp_audio.mp3"
+    },
+    {
       "segId": "exam_0",
       "label": "🎯 會考 1：本例雙心室心肌梗塞（且 RV 比 LV 更嚴...",
       "category": "exam_0",
@@ -833,6 +839,18 @@ window.CPC_AUDIO_MANIFEST = {
       "label": "🎯 會考 13：長期 ECMO 支持下多器官病理變化與腦部選...",
       "category": "exam_12",
       "file": "audio_vol7/vol7_exam_12.mp3"
+    },
+    {
+      "segId": "exam_13",
+      "label": "🎯 會考 14：死後自溶 vs 生前心肌梗塞：顯微鏡下如何...",
+      "category": "exam_13",
+      "file": "audio_vol7/vol7_exam_13.mp3"
+    },
+    {
+      "segId": "exam_14",
+      "label": "🎯 會考 15：台大 Rescue 手術如何證實牛心包膜管...",
+      "category": "exam_14",
+      "file": "audio_vol7/vol7_exam_14.mp3"
     }
   ]
 };
