@@ -123,7 +123,7 @@ window.CPC_QUIZ = [
     "volId": "vol1",
     "volLabel": "Vol.1",
     "examIdx": 8,
-    "category": "影像判讀陷阱",
+    "category": "低比重影像｜影像判讀陷阱",
     "source": "共筆 Vol.1 影像",
     "question": "臥床病人拍攝躺姿（Supine）胸部 X 光時，肋膜積液最容易出現下列何種判讀陷阱？",
     "options": [
@@ -133,7 +133,8 @@ window.CPC_QUIZ = [
       "只會出現在左側肺門處"
     ],
     "answerIndex": 1,
-    "explanation": "Supine CXR（Chest X-ray，胸部 X 光） 時積液流向背部 dependent part，使整體透亮度下降但 costophrenic angle 仍尖銳，量多才出現 **meniscus sign**。另注意 CT（Computed tomography，電腦斷層） 上雖呈 OP pattern，但若合併 **centrilobular nodules** 須優先懷疑感染。"
+    "explanation": "Supine CXR（Chest X-ray，胸部 X 光） 時積液流向背部 dependent part，使整體透亮度下降但 costophrenic angle 仍尖銳，量多才出現 **meniscus sign**。另注意 CT（Computed tomography，電腦斷層） 上雖呈 OP pattern，但若合併 **centrilobular nodules** 須優先懷疑感染。",
+    "lowYield": true
   },
   {
     "id": "vol1_q9",
@@ -565,7 +566,7 @@ window.CPC_QUIZ = [
     "volId": "vol3",
     "volLabel": "Vol.3",
     "examIdx": 2,
-    "category": "腦瘤 MRI 鑑別",
+    "category": "低比重影像｜腦瘤 MRI 鑑別",
     "source": "共筆 Vol.3 影像",
     "question": "如何利用 MRI（Magnetic resonance imaging，磁振造影） 灌流（MRP）與磁振頻譜（MRS）鑑別「高惡性度膠質瘤」與「中樞神經淋巴瘤」？",
     "options": [
@@ -575,7 +576,8 @@ window.CPC_QUIZ = [
       "T2-FLAIR（T2-weighted Fluid-Attenuated Inversion Recovery，液體衰減反轉恢復序列） 會把腦室旁白質水腫壓暗，只留下 CSF（Cerebrospinal fluid，腦脊髓液） 變亮"
     ],
     "answerIndex": 1,
-    "explanation": "兩者細胞密度皆高，ADC 皆為暗區；**MRP** 上膠質瘤因新生血管多而 **CBV/CBF 顯著升高**，淋巴瘤則偏低；**MRS** 惡性腫瘤呈 **Cho 升、NAA 降**；**T2-FLAIR** 則是壓暗 CSF 以顯現經室管膜水腫。"
+    "explanation": "兩者細胞密度皆高，ADC 皆為暗區；**MRP** 上膠質瘤因新生血管多而 **CBV/CBF 顯著升高**，淋巴瘤則偏低；**MRS** 惡性腫瘤呈 **Cho 升、NAA 降**；**T2-FLAIR** 則是壓暗 CSF 以顯現經室管膜水腫。",
+    "lowYield": true
   },
   {
     "id": "vol3_q4",
@@ -1109,7 +1111,7 @@ window.CPC_QUIZ = [
     "volId": "vol5",
     "volLabel": "Vol.5",
     "examIdx": 6,
-    "category": "影像：True Cyst vs Mimics",
+    "category": "低比重影像｜影像：True Cyst vs Mimics",
     "source": "共筆 Vol.5 影像",
     "question": "在胸部 HRCT（High-resolution computed tomography，高解析度電腦斷層） 上鑑別 True lung cyst 與模仿者（Mimics）時，下列何者特徵描述「正確」？",
     "options": [
@@ -1119,7 +1121,8 @@ window.CPC_QUIZ = [
       "Cystic bronchiectasis 與氣道完全不相通"
     ],
     "answerIndex": 1,
-    "explanation": "True cyst 壁 **< 2 mm**；Centrilobular emphysema **沒有管壁**（中央常有動脈黑點）；**Honeycombing** 厚壁且**共用管壁**；Cystic bronchiectasis 壁厚、與氣道相通且見**印戒徵（signet ring sign）**。"
+    "explanation": "True cyst 壁 **< 2 mm**；Centrilobular emphysema **沒有管壁**（中央常有動脈黑點）；**Honeycombing** 厚壁且**共用管壁**；Cystic bronchiectasis 壁厚、與氣道相通且見**印戒徵（signet ring sign）**。",
+    "lowYield": true
   },
   {
     "id": "vol5_q8",
@@ -1618,7 +1621,7 @@ window.CPC_QUIZ = [
     "volId": "vol7",
     "volLabel": "Vol.7",
     "examIdx": 7,
-    "category": "新生兒 CT 技術極限",
+    "category": "低比重影像｜新生兒 CT 技術極限",
     "source": "共筆 Vol.7 影像",
     "question": "對於小於 6 個月大的嬰兒進行心臟電腦斷層（CT）檢查，即使使用 0.5 mm 最薄切層與多相位重組，其影像限制為何？",
     "options": [
@@ -1628,14 +1631,15 @@ window.CPC_QUIZ = [
       "必須在不使用任何顯影劑下才能看到冠狀動脈"
     ],
     "answerIndex": 1,
-    "explanation": "嬰兒心率極快且冠脈極細，小於 6 個月即使 **0.5 mm + multiphase** 也只能看近端，細微壁內走行仍靠外科醫師術中直接檢視。"
+    "explanation": "嬰兒心率極快且冠脈極細，小於 6 個月即使 **0.5 mm + multiphase** 也只能看近端，細微壁內走行仍靠外科醫師術中直接檢視。",
+    "lowYield": true
   },
   {
     "id": "vol7_q9",
     "volId": "vol7",
     "volLabel": "Vol.7",
     "examIdx": 8,
-    "category": "CT 心肌缺血判讀技巧",
+    "category": "低比重影像｜CT 心肌缺血判讀技巧",
     "source": "共筆 Vol.7 影像",
     "question": "在注射顯影劑的嬰兒胸部 CT（Computed tomography，電腦斷層） 上，如何判斷左心室發生缺血？為何最先變黑的是心內膜下（subendocardium）？",
     "options": [
@@ -1645,7 +1649,8 @@ window.CPC_QUIZ = [
       "必須與肝臟亮度比較，且外層永遠先變黑"
     ],
     "answerIndex": 0,
-    "explanation": "正常心肌顯影與**骨骼肌**相近；冠脈由 epicardium 往 subendocardium 穿透供血，故 **subendocardium** 永遠最先缺血變黑。"
+    "explanation": "正常心肌顯影與**骨骼肌**相近；冠脈由 epicardium 往 subendocardium 穿透供血，故 **subendocardium** 永遠最先缺血變黑。",
+    "lowYield": true
   },
   {
     "id": "vol7_q10",
@@ -1748,5 +1753,200 @@ window.CPC_QUIZ = [
     ],
     "answerIndex": 0,
     "explanation": "VA-ECMO 繞過右心室與肺循環，流量（Q）下降使流速與壓力差變小，**PS 被低估**。Rescue 手術中另見外院 **主動脈接得太高把右側往上拉扯**造成狹窄而重新擴大補片；剪斷牛心包膜管時 **切口無血流出**，證實已完全阻塞。"
+  },
+  {
+    "id": "vol1_q18",
+    "volId": "vol1",
+    "volLabel": "Vol.1",
+    "examIdx": 17,
+    "category": "B10考向｜基因機制與病理變化",
+    "source": "共筆 Vol.1 病理 + B10 考向重點",
+    "question": "Mantle cell lymphoma（MCL，披套細胞淋巴瘤）最具特徵的 `t(11;14)(q13;q32)` 轉位造成 `CCND1`（Cyclin D1）過度表現後，在細胞內引起的下游病理機制與組織學表現為何？",
+    "options": [
+      "直接抑制粒線體 Cytochrome c 釋放以阻斷細胞凋亡，切片可見大量 centroblasts（中心母細胞）與濾泡中心擴張",
+      "Cyclin D1 與 CDK4/6（Cyclin-dependent kinase 4/6）結合並磷酸化 RB（Retinoblastoma）蛋白，解除 G1/S 期檢查點而加速增殖；切片呈單一型態小至中型凹陷核細胞，SOX11(+)、Cyclin D1(+)、CD5(+)、CD23(-)",
+      "活化 JAK-STAT 路徑並分泌大量 VEGF-D，切片可見 CD21/CD23(+) FDC 網狀擴張包繞增生的高內皮小靜脈",
+      "造成 DNA 全基因組低甲基化，切片可見大型多核 Reed-Sternberg 細胞表現 CD15(+) 與 CD30(+)"
+    ],
+    "answerIndex": 1,
+    "explanation": "MCL 的 `t(11;14)` 使 `CCND1` 接上免疫球蛋白重鏈啟動子而過度表現 **Cyclin D1**，與 **CDK4/6** 結合後磷酸化 **RB 蛋白**，解除 G1/S 細胞週期煞車。病理上呈現單調、小至中型不規則凹陷核細胞（無真正中心母細胞），免疫染色 **Cyclin D1(+)、SOX11(+)、CD5(+)、CD23(-)**；若合併 *TP53* 突變或 blastoid/pleomorphic 變異則預後極差。"
+  },
+  {
+    "id": "vol1_q19",
+    "volId": "vol1",
+    "volLabel": "Vol.1",
+    "examIdx": 18,
+    "category": "B10考向｜關鍵診斷轉折與手術",
+    "source": "共筆 Vol.1 臨床 + 錄音 + B10 考向重點",
+    "question": "本例（C.P.C. 1570）病患在異體造血幹細胞移植後長期喘促，最初曾被當作一般慢性阻塞性肺病（COPD）或反覆感染治療，直到哪一項關鍵臨床／功能轉折出現才串聯為肺部慢性移植物抗宿主疾病（cGVHD）？若最終進展至末期考慮肺移植，選擇「雙肺移植」而非「單肺移植」的主要考量為何？",
+    "options": [
+      "肺功能出現不可逆阻塞性通氣障礙（BOS，Bronchiolitis obliterans syndrome，閉塞性細支氣管炎）合併皮膚／肝臟多系統 cGVHD 表現；因原生肺常合併嚴重感染定殖與結構破壞，雙肺移植可避免殘留病肺持續引發感染與排斥惡化",
+      "出現高血鈣與骨溶解病灶；選擇雙肺移植僅是為了縮短體外循環時間",
+      "周邊血出現大量 flower cells；選擇單肺移植會導致肝臟無法代謝免疫抑制劑",
+      "支氣管肺泡灌洗液驗出大量含鐵血黃素巨噬細胞；雙肺移植可完全免除終身免疫抑制劑"
+    ],
+    "answerIndex": 0,
+    "explanation": "異體移植後出現不可逆氣流阻塞（**BOS**）合併皮膚硬化、膽汁滯留型肝功能異常，是串聯診斷 **cGVHD** 的關鍵轉折（使用 **PBSC** 與 **捐受贈者性別不同** 為兩大高風險因子）。進展至藥物無效的末期 BOS 時，肺移植為唯一根治手段；相較單肺移植，**雙肺移植**雖手術時間較長，但可徹底移除受損且易藏匿多重抗藥性菌／黴菌的原生肺，長期存活較佳。"
+  },
+  {
+    "id": "vol2_q15",
+    "volId": "vol2",
+    "volLabel": "Vol.2",
+    "examIdx": 14,
+    "category": "B10考向｜手術／輔助適應症與優缺點",
+    "source": "共筆 Vol.2 臨床 + B10 考向重點",
+    "question": "面對等待心臟移植的缺血性心肌病變／心因性休克病患，選擇「主動脈內氣球幫浦（IABP）」相較於「靜脈-動脈葉克膜（VA-ECMO）」作為橋接移植（bridge-to-transplant）的適應症與優缺點比較，下列何者正確？",
+    "options": [
+      "IABP 適合仍有基本心輸出量、需降低後負荷並增加冠脈灌流的患者，優點是免除大型管路與氧合器、減少溶血／出血／感染並可保留呼吸與活動；缺點是循環支持力有限（僅提升約 0.5–1 L/min），若進展為嚴重雙心室衰竭則須升級為 VA-ECMO 或 VAD",
+      "IABP 可完全取代心肺功能並提供 5 L/min 以上流量，因此所有 SCAI Stage E 休克病人皆應單獨使用 IABP",
+      "VA-ECMO 的優點是完全不需要抗凝血劑，且不會增加左心室後負荷（afterload）",
+      "IABP 置放期間若進行心臟移植且使用體外循環（CPB），必須在 CPB 全程維持 IABP 快速打氣以防止主動脈血栓"
+    ],
+    "answerIndex": 0,
+    "explanation": "**IABP** 靠舒張期充氣增加冠脈灌流、收縮期放氣降低左心室後負荷，適合中度心因性休克作為橋接，優點是併發症少、病人較能維持自主呼吸與復健；缺點是輔助流量有限。**VA-ECMO** 雖能立即提供完整心肺支持，但會大幅增加左心室後負荷（可能加重肺水腫），且伴隨出血、血栓、溶血與感染高風險。此外，CPB（Cardiopulmonary bypass，體外循環）期間應暫停 IABP 充氣或調整模式以免干擾非搏動血流。"
+  },
+  {
+    "id": "vol2_q16",
+    "volId": "vol2",
+    "examIdx": 15,
+    "category": "B10考向｜關鍵診斷轉折",
+    "source": "共筆 Vol.2 病理 + B10 考向重點",
+    "question": "本例（C.P.C. 1571）心臟移植後迅速發生難以挽回的雙心室衰竭與休克，臨床原本歸因於原發性移植物功能障礙（PGD，Primary graft dysfunction），直到死後病理檢查出現哪一項關鍵發現，才揭曉真正使移植物無法恢復的潛在元兇？",
+    "options": [
+      "捐贈者心臟本身已存在嚴重且多支的冠狀動脈粥狀硬化（Donor-transmitted CAD）合併新舊交雜的心肌梗塞",
+      "移植心臟主動脈瓣出現大型細菌性贅生物（Infective endocarditis）",
+      "受贈者體內產生高濃度抗紅血球冷凝集素（Cold agglutinin）",
+      "移植心臟心肌內發現大量成熟軟骨與脂肪化生"
+    ],
+    "answerIndex": 0,
+    "explanation": "臨床上術後 24 小時內心衰竭多優先診斷為 **PGD**（與缺血時間、再灌流傷害有關）或超急性/急性排斥；但本例解剖在捐贈者心臟發現預期之外的嚴重 **Donor-transmitted CAD（供心冠狀動脈粥狀硬化）** 合併心肌缺血梗塞，說明為何即使在強力機械輔助下移植物仍無法恢復，凸顯高齡或具心血管風險捐贈者術前評估的重要性。"
+  },
+  {
+    "id": "vol3_q15",
+    "volId": "vol3",
+    "examIdx": 14,
+    "category": "B10考向｜基因機制與病理變化",
+    "source": "共筆 Vol.3 病理 + B10 考向重點",
+    "question": "關於本例 *IDH*-mutant Astrocytoma with primitive neuronal component (ASTRO PNC) 從分子突變到細胞內機制的演變，下列敘述何者「正確」？",
+    "options": [
+      "*IDH1/2* 突變屬於 loss-of-function，會使細胞內 α-ketoglutarate 大量累積並促進組蛋白去甲基化",
+      "*IDH1/2* gain-of-function 突變產生致癌代謝物 **2-HG（2-hydroxyglutarate）** 抑制 TET2 導致全基因組高甲基化（G-CIMP）阻斷分化；合併 *ATRX* 缺失引發 **ALT（端粒替代延長）**、*TP53* 突變與 *CDKN2A/B*（或 *RB1*）缺失，使原本 GFAP(+) 膠質瘤中出現 **GFAP 喪失、Synaptophysin(+)、高 Ki-67** 的小圓藍細胞結節",
+      "*ATRX* 缺失會直接活化 *TERT* 啟動子端粒酶，因此與 *TERT* promoter mutation 高度共存",
+      "ASTRO PNC 的小圓藍細胞區表現強陽性 GFAP 與 Olig2，且 Synaptophysin 必然為陰性"
+    ],
+    "answerIndex": 1,
+    "explanation": "記住完整分子→細胞→病理鏈：**① *IDH1/2* 突變**產生 **2-HG** → 抑制 TET2 與組蛋白去甲基酶 → **G-CIMP 高甲基化**阻斷細胞分化；**② *ATRX* 缺失**（與 *TERT* 互斥）→ 啟動 **ALT（Alternative lengthening of telomeres）** 維持端粒；**③ *CDKN2A/B* 同合子缺失／*RB1* 缺失／*MYCN* 擴增** → 細胞週期徹底失控，分化倒退成 **PNC 小圓藍細胞結節**（病理見界線分明的細胞密集區、Homer Wright 菊形團、**GFAP 喪失、Synaptophysin(+)、Ki-67 極高**）。"
+  },
+  {
+    "id": "vol3_q16",
+    "volId": "vol3",
+    "examIdx": 15,
+    "category": "B10考向｜手術適應症與優缺點",
+    "source": "共筆 Vol.3 神外 + B10 考向重點",
+    "question": "面對影像高度懷疑跨胼胝體「蝴蝶狀（Butterfly）膠質瘤」或深部高血管腦瘤時，神經外科評估「立體定位切片（Stereotactic biopsy）」與「開顱次全切除（Subtotal resection）vs 最大安全切除（Maximal safe resection）」的適應症與優缺點，下列何者正確？",
+    "options": [
+      "蝴蝶狀膠質瘤因橫跨雙側大腦且常位於深部功能區，若無明顯腫塊效應可先採 **立體定位切片** 取得分子診斷（風險低但檢體小、無減壓效果）；若決定開顱則目標應達 **EOR ≥ 80%（甚至 ≥ 90%）**，切忌對高血管腫瘤「只切一半（次全切除）」，以免失去腫瘤對血管的壓迫止血效應（**loss of tamponade**）引發術後大出血",
+      "對任何高血管膠質瘤進行「次全切除（只切 40–50%）」是最安全的折衷方案，既能減壓又可減少出血",
+      "立體定位切片確診後，應立即於術前先給高劑量類固醇以縮小疑似中樞神經淋巴瘤（PCNSL）的腫瘤體積再切片",
+      "手術切除率（EOR）只要達到 30% 以上，就能顯著延長高惡性度膠質瘤存活期"
+    ],
+    "answerIndex": 0,
+    "explanation": "**手術策略比較**：① **立體定位切片**：適合深部、雙側跨越胼胝體或體能差（KPS < 70）者以取得精準分子分型（如 *IDH*、*MGMT*、*CDKN2A/B*），優點是微創安全、缺點是無法減壓且可能有取樣誤差（術前懷疑 PCNSL 時嚴禁先給類固醇以免假陰性）。② **開顱切除**：若病人適合手術，應盡量追求 **Maximal safe resection（EOR ≥ 80–90%）** 才具存活效益；**只切一半（subtotal）** 對高血管腫瘤最危險，會因 **loss of tamponade** 導致殘餘脆弱新生血管大出血。"
+  },
+  {
+    "id": "vol4_q15",
+    "volId": "vol4",
+    "examIdx": 14,
+    "category": "B10考向｜先天 Defect 多重表現",
+    "source": "共筆 Vol.4 婦產/病理 + B10 考向重點",
+    "question": "胎兒「開放性脊柱裂（Open Spina Bifida）」屬於單一神經管閉合失敗（Primary neurulation defect）所引發的骨牌效應，通常會同時伴隨多個連動表現。下列關於此先天 defect 多重表現的敘述，何者「錯誤」？",
+    "options": [
+      "腦脊髓液（CSF）由背部缺口持續漏出造成顱內低壓，進而將後腦向下拉扯形成 **Chiari II 畸形**（小腦扁桃體與延腦下疝、第四腦室扁平）",
+      "Chiari II 畸形阻塞腦脊髓液循環出口，導致雙側腦室擴大形成 **阻塞性水腦（Hydrocephalus / Ventriculomegaly）**",
+      "第二孕期超音波頭部會因顱內壓變化與後腦下移，出現額骨內凹的 **Lemon sign** 與小腦彎曲變形的 **Banana sign**",
+      "由於脊髓神經板（placode）僅局限於腰薦椎外露，此類胎兒完全不會出現下肢肌肉萎縮、馬蹄內翻足（clubfoot）或神經性膀胱問題"
+    ],
+    "answerIndex": 3,
+    "explanation": "先天 defect 通常伴隨一整串多重臨床表現！Open Spina Bifida 除了局部背部 **Myelomeningocele / Myeloschisis** 外，因 CSF 漏出引起 **Chiari II 畸形** → **水腦** → 產前超音波 **Lemon / Banana sign**；同時外露的脊髓神經遭羊水化學刺激與機械摩擦受損，會導致病灶節段以下的 **下肢弛緩性癱瘓／肌肉萎縮、馬蹄內翻足（clubfoot）與大小便失禁／神經性膀胱**。"
+  },
+  {
+    "id": "vol4_q16",
+    "volId": "vol4",
+    "examIdx": 15,
+    "category": "B10考向｜手術適應症與優缺點",
+    "source": "共筆 Vol.4 婦產 + B10 考向重點",
+    "question": "根據 MOMS trial，針對胎兒開放性脊柱裂採取「宮內胎兒手術修補（Prenatal repair）」相較於「出生後修補（Postnatal repair）」，下列關於其適應症與優缺點的敘述何者正確？",
+    "options": [
+      "適應症為妊娠 19–25+6 週、單胞胎、無嚴重染色體／其他重大畸形；優點是能逆轉後腦疝（Chiari II）、將出生後需放腦室腹腔引流管（VP shunt）的機率減半並改善下肢獨立行走能力；缺點是顯著增加早產、早期破水（PPROM）與母親子宮瘢痕裂開風險",
+      "宮內修補可在妊娠 36 週後進行，最大優點是完全消除早產與母體剖腹產需求",
+      "宮內修補的主要缺點是會大幅增加胎兒需要 VP shunt 的機率，但能讓胎兒神經完全恢復成正常人",
+      "只要合併 Trisomy 18 或多發性心臟畸形，仍應優先施行宮內胎兒脊柱裂修補術"
+    ],
+    "answerIndex": 0,
+    "explanation": "**MOMS trial 核心結論**：宮內修補（限 **GA 19–25+6 週**、單胞胎、核型／晶片正常且無其他致命畸形）能提早阻斷羊水對脊髓的二度傷害並減少 CSF 漏出，因此顯著 **降低 Chiari II 嚴重度、減少約一半 VP shunt 需求、改善下肢運動功能**；但代價是母胎風險上升（**早產、PPROM、母體肺水腫／輸血與往後懷孕子宮破裂風險**，且必須剖腹生產）。"
+  },
+  {
+    "id": "vol5_q16",
+    "volId": "vol5",
+    "examIdx": 15,
+    "category": "B10考向｜基因機制與病理變化",
+    "source": "共筆 Vol.5 病理 + B10 考向重點",
+    "question": "比較兩種極易混淆的囊性肺病 **LAM（淋巴管平滑肌增生症）** 與 **BHD（Birt-Hogg-Dubé syndrome）** 之基因突變、下游細胞機制與多重器官表現，下列敘述何者正確？",
+    "options": [
+      "LAM 為 *TSC1/TSC2* 雙重失活突變 → 無法抑制 **Rheb** 導致 **mTORC1 持續活化** → 下游 **S6K1 / 4E-BP1** 磷酸化，促進細胞增生並大量分泌 **VEGF-D** 與 **Cathepsin K** 破壞肺泡基質形成囊腫；病理可見囊壁 **HMB-45(+)/Cathepsin K(+) mural LAM 結節**。BHD 則是 ***FLCN*** 突變，除下肺葉扁平囊腫與氣胸外，還常合併 **皮膚 fibrofolliculomas 與腎臟腫瘤**，且肺切片無 LAM 結節",
+      "LAM 為 *FLCN* 突變活化 mTORC1，而 BHD 為 *TSC2* 突變造成 Cathepsin K 強陽性",
+      "LAM 的 *TSC2* 突變在散發型（S-LAM）患者抽周邊血白血球即可有 95% 檢出率",
+      "BHD 患者因為沒有淋巴管增生，所以完全不會發生自發性氣胸或腎臟病變"
+    ],
+    "answerIndex": 0,
+    "explanation": "**LAM 基因→細胞→病理鏈**：*TSC1* (Hamartin) / *TSC2* (Tuberin) 失活 → Rheb 活化 → **mTORC1** 過度活化 → 經 S6K1/4E-BP1 驅動異常平滑肌樣細胞增生、分泌 **VEGF-D**（促淋巴管新生）與 **Cathepsin K / MMPs**（溶蝕肺間質成囊腫）；病理下囊壁可見 **mural LAM cell 結節**，染 **HMB-45(+)、Melan-A(+)、SMA(+)、Cathepsin K(+)**。**BHD** 則為 ***FLCN***（Folliculin）顯性遺傳突變，經典三聯徵為 **肺囊腫/自發性氣胸 ＋ 臉部皮膚 fibrofolliculomas ＋ 腎臟腫瘤（如 chromophobe RCC / oncocytoma）**。"
+  },
+  {
+    "id": "vol5_q17",
+    "volId": "vol5",
+    "examIdx": 16,
+    "category": "B10考向｜關鍵轉折與手術",
+    "source": "共筆 Vol.5 臨床/外科 + B10 考向重點",
+    "question": "年輕女性反覆發生自發性氣胸與進行性呼吸困難，臨床常被誤診為氣喘或 COPD；若抽血與影像出現哪一項關鍵變化可不需開胸切片即確立 LAM 診斷？當病人進展至末期接受肺移植時，「雙側肺移植」相較「單肺移植」的優缺點與手術特殊考量為何？",
+    "options": [
+      "HRCT 見雙肺瀰漫薄壁圓形囊腫合併 **血清 VEGF-D ≥ 800 pg/mL** 即可免切片確診（也可配合腎臟血管肌脂肪瘤或乳糜胸）；末期多採 **雙側肺移植**，優點是徹底避免殘留原生肺繼續破壞引發氣胸與乳糜胸復發，缺點是手術創傷較大，且若遇捐贈肺過大（size mismatch）須切除部分肺葉（如中葉或舌葉）減容",
+      "只要肺功能 FEV1 下降即可單靠肺功能確診 LAM；外科一律優先採用單肺移植以保留一半原生肺幫助分泌表面張力素",
+      "血清 VEGF-D < 200 pg/mL 代表一定確診為 LAM；術前應持續高劑量使用 Sirolimus 直到開刀當天以防排斥",
+      "必須在支氣管鏡下看到乾酪樣壞死肉芽腫才能確診 LAM；雙肺移植術後絕對不會復發 LAM"
+    ],
+    "answerIndex": 0,
+    "explanation": "**關鍵診斷進展**：依 ATS/JRS 準則，典型囊狀 HRCT 加上 **VEGF-D ≥ 800 pg/mL**（或合併腎 AML、乳糜胸／淋巴管肌瘤）即可免去侵入性肺切片直接確診 LAM。**手術比較**：LAM 患者優先做 **雙肺移植**，因為若只換單肺，另一側原生 LAM 肺仍會持續產生氣胸、乳糜胸並壓迫新肺；不過雙肺移植手術較複雜且移植前必須 **停用 Sirolimus（mTOR 抑制劑）** 改為其他方案，以免抑制傷口癒合導致 **支氣管吻合口裂開（anastomotic dehiscence）**。"
+  },
+  {
+    "id": "vol6_q15",
+    "volId": "vol6",
+    "examIdx": 14,
+    "category": "B10考向｜基因突變與細胞機制",
+    "source": "共筆 Vol.6 病理 + B10 考向重點",
+    "question": "關於血管免疫母細胞性 T 細胞淋巴瘤（AITL）的基因突變模式與下游細胞內機制，下列敘述何者「最精確」？",
+    "options": [
+      "第一階段在造血幹細胞發生 ***TET2* / *DNMT3A***（表觀遺傳去甲基／甲基化調控）突變（CHIP）；第二階段在 T 細胞發生 ***RHOA* G17V**（異常活化 **VAV1 / TCR** 訊號驅動 TFH 分化）與 ***IDH2* R172**（產生 2-HG 進一步抑制 TET2），最終使腫瘤 TFH 細胞釋放 CXCL13 等細胞激素，誘導病理下 **HEV 樹枝狀增生與 CD21/CD23(+) FDC 網狀擴張**",
+      "*RHOA* G17V 屬於高度持續活化的 GTPase 突變，會直接抑制所有 T 細胞受體（TCR）訊號並使淋巴結萎縮",
+      "AITL 的基因突變模式與 MCL 完全相同，皆以 `t(11;14)` *IGH::CCND1* 作為唯一驅動突變",
+      "*IDH2* R172 突變只出現在腦部膠質瘤，絕對不會出現在淋巴瘤中"
+    ],
+    "answerIndex": 0,
+    "explanation": "AITL 是考試最經典的「兩階段突變模型」：① **First hit（CHIP）**：*TET2*、*DNMT3A* 使造血前驅細胞產生表觀遺傳異常；② **Second hit（T 細胞專一）**：***RHOA* G17V** 雖喪失正常 GTP 結合能力，卻能特異性結合並過度活化 **VAV1**，放大 TCR/NFAT 訊號推動細胞走向 **TFH（濾泡輔助 T 細胞）** 分化；***IDH2* R172** 則產生 **2-HG** 協同抑制 TET2。腫瘤細胞分泌 CXCL13 吸引 B 細胞與擴張 **FDC**、刺激血管內皮形成特徵性的 **HEV 增生**。"
+  },
+  {
+    "id": "vol7_q16",
+    "volId": "vol7",
+    "examIdx": 15,
+    "category": "B10考向｜手術適應症與優缺點",
+    "source": "共筆 Vol.7 外科 + 錄音 + B10 考向重點",
+    "question": "針對完全性大動脈轉位（d-TGA）的外科術式演進，以及遭遇「壁內冠狀動脈（Intramural coronary）」時的重建選擇，下列關於適應症與優缺點的比較何者正確？",
+    "options": [
+      "現代標準為新生兒期施行 **動脈轉位手術（ASO）**，優點是恢復解剖位置、由 **左心室** 承擔體循環高壓（取代早年 **Atrial switch** 讓右心室長期當體循環幫浦最終衰竭的缺點）；若遇壁內冠狀動脈，應採 **Melbourne approach（放下瓣膜交界、wide unroofing 切開壁內段再分成兩個 buttons 轉移）**，絕不可用 **牛心包膜管** 重建新生兒 1–2 mm 冠脈（無內皮極易血栓塞死）",
+      "無 VSD 的單純 d-TGA 因為左心室壓力充足，最適合等到 6 個月大以後再進行 ASO 手術",
+      "Atrial switch（如 Mustard/Senning 術式）最大的優點是把主動脈與肺動脈完全切斷交換，術後完全不會發生右心室衰竭",
+      "遇到壁內冠狀動脈時，不切開主動脈壁（不做 unroofing）直接將整個壁內段連同主動脈壁整塊縫接，比 Melbourne approach 死亡率更低"
+    ],
+    "answerIndex": 0,
+    "explanation": "**手術比較（ASO vs Atrial switch & Melbourne vs 牛心包膜）**：① **ASO** 在出生幾天內（無 VSD 者中位約第 3 天，避免左心室壓力退化）將大動脈與冠脈轉回正常生理位置，由厚實的 **左心室** 打全身血，長期存活遠優於早年只把心房血流對調、讓右心室硬撐體循環的 **Atrial switch**。② 遇到 **壁內冠狀動脈（約佔 4%）**，必須用 **Melbourne approach** 做 **wide unroofing** 解決扁平開口與銳角壓迫；**牛心包膜管** 在新生兒極細血管內缺乏活體內皮抗凝功能，幾乎註定迅速血栓阻塞。"
   }
 ];

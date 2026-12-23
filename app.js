@@ -865,7 +865,9 @@
   }
 
   function pickRandomQuizIds(pool, count = 20) {
-    const arr = pool.map(q => q.id);
+    const highYield = pool.filter(q => !q.lowYield);
+    const sourcePool = highYield.length >= count ? highYield : pool;
+    const arr = sourcePool.map(q => q.id);
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
