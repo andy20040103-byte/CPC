@@ -88,17 +88,29 @@
   }
 
   const FUN_VOICE_PERSONAS = [
-    '🩺 病理科值班學長',
-    '🔬 顯微鏡大師姐',
-    '📚 共筆組長小秘書',
-    '🧠 神經內科怪醫',
-    '🫀 心臟外科神之手',
+    '🩺 病理科值班醫師',
+    '🔬 顯微鏡研究員',
+    '📚 共筆組長',
+    '🧠 神經內科醫師',
+    '🫀 心臟外科醫師',
     '🫁 胸腔科偵探',
     '🧪 分子生物狂熱者',
     '☕ 深夜咖啡因戰友',
     '🎯 國考出題小精靈',
-    '🏥 住院醫師老司機'
+    '🏥 住院醫師夥伴'
   ];
+
+  function isTaiwanVoice(v) {
+    const lang = (v.lang || '').replace(/_/g, '-');
+    const name = v.name || '';
+    if (/^(zh|cmn)(-Hant)?-TW\b/i.test(lang)) return true;
+    if (/^(zh|cmn)(-|$)/i.test(lang) && /taiwan|台灣|臺灣/i.test(name)) return true;
+    if (/taiwan|台灣|臺灣|國語（臺灣）|國語\s*\(台灣\)/i.test(name) &&
+        !/zh-CN|zh-HK|zh-SG|zh-MO|china|mainland|hong\s*kong|cantonese|普通話|普通话|粵語|粤语/i.test(lang + ' ' + name)) {
+      return true;
+    }
+    return false;
+  }
 
   function formatFunVoiceName(v, idx) {
     const n = v.name || '';
@@ -112,43 +124,35 @@
 
     if (/hsiaochen/i.test(n)) return '🌸 曉臻學姊（台灣自然女聲）';
     if (/yunjhe/i.test(n)) return '🩺 雲哲總醫師（台灣沉穩男聲）';
-    if (/hsiaoyu/i.test(n)) return '☕ 小宇助教（台灣親切女聲）';
-    if (/hanhan/i.test(n)) return '🎀 涵涵小師妹（台灣甜美）';
-    if (/yating/i.test(n)) return '📖 雅婷助教（台灣清晰）';
-    if (/zhiwei/i.test(n)) return '🎙️ 志偉學長（台灣男聲）';
-    if (/meijia/i.test(n)) return '🌺 美佳學姊（台灣溫柔）';
-    if (/ting-?ting/i.test(n)) return '🎵 婷婷講師（標準女聲）';
-    if (/sinji/i.test(n)) return '🇭🇰 善怡教授（粵語）';
-    if (/google/i.test(n) && /tw|taiwan|國語/i.test(n + ' ' + v.lang)) return '🤖 谷哥台灣學長（標準國語）';
-    if (/google/i.test(n)) return `🤖 谷哥跨海特派員（${short || v.lang}）`;
-    if (/wanlung|hiugaai|hiumaan|zh-hk/i.test(n + ' ' + v.lang)) return `🇭🇰 港風客座教授（${short || v.lang}）`;
-    if (/xiaoxiao/i.test(n)) return '🎀 曉曉小學妹（清晰女聲）';
-    if (/yunxi/i.test(n)) return '📖 雲希說書人（流暢男聲）';
-    if (/yunyang/i.test(n)) return '📺 雲揚主播（新聞播報腔）';
+    if (/hsiaoyu/i.test(n)) return '☕ 曉雨助教（台灣親切女聲）';
+    if (/hanhan/i.test(n)) return '🎀 涵涵學妹（台灣甜美女聲）';
+    if (/yating/i.test(n)) return '📖 雅婷助教（台灣清晰女聲）';
+    if (/zhiwei/i.test(n)) return '🎙️ 志偉學長（台灣沉穩男聲）';
+    if (/mei-?jia/i.test(n)) return '🌺 美佳學姊（台灣溫柔女聲）';
+    if (/google/i.test(n)) return '🤖 谷哥台灣學姊（標準國語女聲）';
+    if (/\b(eddy|reed|rocko|grandpa)\b/i.test(n)) return `🎙️ ${short}（台灣男聲）`;
+    if (/\b(flo|sandy|shelley|grandma)\b/i.test(n)) return `🌸 ${short}（台灣女聲）`;
 
     const persona = FUN_VOICE_PERSONAS[idx % FUN_VOICE_PERSONAS.length];
-    return `${persona}（${short || v.lang}）`;
+    return `${persona}（${short || '台灣國語'}）`;
   }
 
   function populateVoiceModels() {
     if (!audioVoiceModel) return;
     const prev = state.audio.voiceModel || 'preset_mp3';
     const options = [
-      { value: 'preset_mp3', label: '👩‍🏫 溫柔家教姊姊（精選錄音）' }
+      { value: 'preset_mp3', label: '👩‍🏫 溫柔家教姊姊（台灣精選錄音）' }
     ];
 
     if ('speechSynthesis' in window) {
       const voices = window.speechSynthesis.getVoices() || [];
-      const zhVoices = voices.filter(v => /^zh/i.test(v.lang) || /chinese|mandarin|taiwan|國語|中文/i.test(v.name));
-      zhVoices.sort((a, b) => {
-        const aTW = /tw|taiwan/i.test(a.lang + a.name) ? 0 : 1;
-        const bTW = /tw|taiwan/i.test(b.lang + b.name) ? 0 : 1;
-        if (aTW !== bTW) return aTW - bTW;
+      const twVoices = voices.filter(isTaiwanVoice);
+      twVoices.sort((a, b) => {
         const aNat = /natural|online|google/i.test(a.name) ? 0 : 1;
         const bNat = /natural|online|google/i.test(b.name) ? 0 : 1;
         return aNat - bNat;
       });
-      zhVoices.forEach((v, idx) => {
+      twVoices.forEach((v, idx) => {
         options.push({
           value: `tts:${v.voiceURI}`,
           label: formatFunVoiceName(v, idx)
