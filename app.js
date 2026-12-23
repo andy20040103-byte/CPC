@@ -87,18 +87,47 @@
     });
   }
 
-  function formatFunVoiceName(v) {
+  const FUN_VOICE_PERSONAS = [
+    '🩺 病理科值班學長',
+    '🔬 顯微鏡大師姐',
+    '📚 共筆組長小秘書',
+    '🧠 神經內科怪醫',
+    '🫀 心臟外科神之手',
+    '🫁 胸腔科偵探',
+    '🧪 分子生物狂熱者',
+    '☕ 深夜咖啡因戰友',
+    '🎯 國考出題小精靈',
+    '🏥 住院醫師老司機'
+  ];
+
+  function formatFunVoiceName(v, idx) {
     const n = v.name || '';
+    const short = n
+      .replace(/Microsoft\s+/i, '')
+      .replace(/Online\s*\(Natural\)\s*-\s*/i, '')
+      .replace(/Desktop\s*-\s*/i, '')
+      .replace(/Chinese\s*\(.*?\)/gi, '')
+      .replace(/\(Taiwan\)|\(Traditional.*?\)|\(Simplified.*?\)/gi, '')
+      .trim();
+
     if (/hsiaochen/i.test(n)) return '🌸 曉臻學姊（台灣自然女聲）';
     if (/yunjhe/i.test(n)) return '🩺 雲哲總醫師（台灣沉穩男聲）';
     if (/hsiaoyu/i.test(n)) return '☕ 小宇助教（台灣親切女聲）';
-    if (/google.*國語|google.*taiwan|zh-tw/i.test(n + ' ' + v.lang) && /google/i.test(n)) return '🤖 谷哥機器人學長（標準國語）';
-    if (/wanlung|hiugaai|hiumaan|zh-hk/i.test(n + ' ' + v.lang)) return `🇭🇰 港風客座教授（${n.replace(/Microsoft\s+|Online.*$/gi, '').trim()}）`;
+    if (/hanhan/i.test(n)) return '🎀 涵涵小師妹（台灣甜美）';
+    if (/yating/i.test(n)) return '📖 雅婷助教（台灣清晰）';
+    if (/zhiwei/i.test(n)) return '🎙️ 志偉學長（台灣男聲）';
+    if (/meijia/i.test(n)) return '🌺 美佳學姊（台灣溫柔）';
+    if (/ting-?ting/i.test(n)) return '🎵 婷婷講師（標準女聲）';
+    if (/sinji/i.test(n)) return '🇭🇰 善怡教授（粵語）';
+    if (/google/i.test(n) && /tw|taiwan|國語/i.test(n + ' ' + v.lang)) return '🤖 谷哥台灣學長（標準國語）';
+    if (/google/i.test(n)) return `🤖 谷哥跨海特派員（${short || v.lang}）`;
+    if (/wanlung|hiugaai|hiumaan|zh-hk/i.test(n + ' ' + v.lang)) return `🇭🇰 港風客座教授（${short || v.lang}）`;
     if (/xiaoxiao/i.test(n)) return '🎀 曉曉小學妹（清晰女聲）';
     if (/yunxi/i.test(n)) return '📖 雲希說書人（流暢男聲）';
     if (/yunyang/i.test(n)) return '📺 雲揚主播（新聞播報腔）';
-    const short = n.replace(/Microsoft\s+/i, '').replace(/Online\s*\(Natural\)\s*-\s*/i, '').replace(/Chinese\s*\(.*?\)/i, '').trim();
-    return `🎭 神秘客座助教（${short || v.lang}）`;
+
+    const persona = FUN_VOICE_PERSONAS[idx % FUN_VOICE_PERSONAS.length];
+    return `${persona}（${short || v.lang}）`;
   }
 
   function populateVoiceModels() {
@@ -119,10 +148,10 @@
         const bNat = /natural|online|google/i.test(b.name) ? 0 : 1;
         return aNat - bNat;
       });
-      zhVoices.forEach(v => {
+      zhVoices.forEach((v, idx) => {
         options.push({
           value: `tts:${v.voiceURI}`,
-          label: formatFunVoiceName(v)
+          label: formatFunVoiceName(v, idx)
         });
       });
     }
